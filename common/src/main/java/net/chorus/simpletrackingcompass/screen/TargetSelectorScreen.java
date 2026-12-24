@@ -195,8 +195,8 @@ public class TargetSelectorScreen extends Screen implements PacketDestination {
     // Called every frame during the screen's lifecycle
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
-        super.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
 
         if (client().getWindow().isWindowFullscreen()) {
             graphics.centeredText(
@@ -216,7 +216,7 @@ public class TargetSelectorScreen extends Screen implements PacketDestination {
                 if (Boolean.TRUE.equals(PlayerUtils.isWithinRenderDistance(playerList.getEntry(i, true).id()))) continue;
 
                 ClientNetworking.sendServerboundPacket(new PlayerPositionRequest(
-                    Optional.ofNullable(playerList.getEntry(i, true).id()),
+                    Optional.of(playerList.getEntry(i, true).id()),
                     TARGET_SELECTOR_SCREEN
                 ));
             }

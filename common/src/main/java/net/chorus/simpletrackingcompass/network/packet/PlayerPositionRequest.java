@@ -26,8 +26,7 @@ public record PlayerPositionRequest(Optional<UUID> playerUUID, Identifier payloa
     );
 
     @Override
-    @NonNull
-    public Type<? extends CustomPacketPayload> type() {
+    public @NonNull Type<? extends CustomPacketPayload> type() {
         return TYPE;
     }
 }

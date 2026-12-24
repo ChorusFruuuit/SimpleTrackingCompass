@@ -19,3 +19,7 @@ Thumbs.db
 
 # Run configs / generated files
 run/
+
+# Markdown
+TODO.md
+DEV_PLAN.md

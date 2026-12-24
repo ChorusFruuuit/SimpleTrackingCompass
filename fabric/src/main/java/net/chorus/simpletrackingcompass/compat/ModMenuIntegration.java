@@ -4,10 +4,11 @@ import com.terraformersmc.modmenu.api.ConfigScreenFactory;
 import com.terraformersmc.modmenu.api.ModMenuApi;
 import net.chorus.simpletrackingcompass.screen.TargetSelectorScreen;
 import net.chorus.simpletrackingcompass.util.PlayerUtils;
+import org.jspecify.annotations.NonNull;
 
 public class ModMenuIntegration implements ModMenuApi {
     @Override
-    public ConfigScreenFactory<TargetSelectorScreen> getModConfigScreenFactory() {
+    public @NonNull ConfigScreenFactory<TargetSelectorScreen> getModConfigScreenFactory() {
         return parent -> PlayerUtils.inWorld() ? new TargetSelectorScreen(parent) : null;
     }
 }

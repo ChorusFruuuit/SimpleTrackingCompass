@@ -76,7 +76,7 @@ public class TrackedPlayer implements PacketDestination {
             setData(player.position(), player.level().dimension());
         } else {
             ClientNetworking.sendServerboundPacket(new PlayerPositionRequest(
-                Optional.ofNullable(gameProfile.id()),
+                Optional.of(gameProfile.id()),
                 TRACKED_PLAYER
             ));
         }
