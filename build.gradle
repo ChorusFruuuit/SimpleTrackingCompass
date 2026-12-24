@@ -4,10 +4,10 @@ plugins {
     id 'idea'
 
     // see https://fabricmc.net/develop for new versions
-    id 'net.fabricmc.fabric-loom' version '1.16-SNAPSHOT' apply false
+    id 'net.fabricmc.fabric-loom' version '1.20-SNAPSHOT' apply false
 
     // see https://projects.neoforged.net/neoforged/moddevgradle for new versions
-    id 'net.neoforged.moddev' version '2.0.148' apply false
+    id 'net.neoforged.moddev' version '2.0.151' apply false
 }
 
 println("> Executing inside the root project.")

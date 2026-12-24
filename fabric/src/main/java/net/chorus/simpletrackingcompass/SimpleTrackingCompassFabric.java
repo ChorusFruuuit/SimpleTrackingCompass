@@ -67,7 +67,7 @@ public class SimpleTrackingCompassFabric implements ModInitializer, ClientModIni
             _ -> CompassTracker.onEndTick()
         );
         HudElementRegistry.addFirst(
-            COMPASS, (graphics, _) -> CompassTracker.extractRenderState(graphics)
+            COMPASS, CompassTracker::extractRenderState
         );
 
         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(

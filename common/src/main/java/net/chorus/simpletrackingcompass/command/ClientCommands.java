@@ -2,7 +2,6 @@ package net.chorus.simpletrackingcompass.command;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import net.chorus.simpletrackingcompass.CompassTracker;
@@ -17,19 +16,20 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 import static net.chorus.simpletrackingcompass.SimpleTrackingCompass.*;
 import static net.chorus.simpletrackingcompass.SimpleTrackingCompassClient.*;
 
 public final class ClientCommands implements PacketDestination {
-    public static <S extends SharedSuggestionProvider> void register(CommandDispatcher<S> dispatcher) {
+    public static <S> void register(CommandDispatcher<S> dispatcher) {
         registerSelectorCommand(dispatcher);
         registerSTCGuideCommand(dispatcher);
         registerTrackCommand(dispatcher);
@@ -39,7 +39,7 @@ public final class ClientCommands implements PacketDestination {
         DestinationStorage.put(CLIENT_COMMANDS, new ClientCommands());
     }
 
-    private static <S extends SharedSuggestionProvider> void registerSelectorCommand(CommandDispatcher<S> dispatcher) {
+    private static <S> void registerSelectorCommand(CommandDispatcher<S> dispatcher) {
         dispatcher.register(LiteralArgumentBuilder.<S>literal("selector")
             .executes(_ -> {
                 client().schedule(() -> client().gui.setScreen(new TargetSelectorScreen(null)));
@@ -48,7 +48,7 @@ public final class ClientCommands implements PacketDestination {
         );
     }
 
-    private static <S extends SharedSuggestionProvider> void registerSTCGuideCommand(CommandDispatcher<S> dispatcher) {
+    private static <S> void registerSTCGuideCommand(CommandDispatcher<S> dispatcher) {
         dispatcher.register(LiteralArgumentBuilder.<S>literal("STCGuide")
             .executes(_ -> {
                 client().gui.hud.getChat().addClientSystemMessage(PlayerUtils.STCGuideMessage());
@@ -57,24 +57,25 @@ public final class ClientCommands implements PacketDestination {
         );
     }
 
-    private static <S extends SharedSuggestionProvider> void registerTrackCommand(CommandDispatcher<S> dispatcher) {
+    private static <S> void registerTrackCommand(CommandDispatcher<S> dispatcher) {
         dispatcher.register(LiteralArgumentBuilder.<S>literal("track")
-            .then(RequiredArgumentBuilder.<S, String>argument("player", StringArgumentType.word())
-                .suggests((context, builder) -> {
-                    String remaining = builder.getRemainingLowerCase();
+            .then(RequiredArgumentBuilder.<S, String>argument("player", StringArgument.word())
+                .suggests(((_, builder) -> {
+                    String partialName = builder.getRemainingLowerCase();
 
-                    for (String playerName : context.getSource().getOnlinePlayerNames()) {
-                        if (playerName.toLowerCase().contains(remaining)) {
-                            builder.suggest(playerName);
+                    for (PlayerInfo onlinePlayer : PlayerUtils.onlinePlayers()) {
+                        String onlinePlayerName = onlinePlayer.getProfile().name();
+                        if (onlinePlayerName.toLowerCase(Locale.ROOT).contains(partialName)) {
+                            builder.suggest(onlinePlayerName);
                         }
                     }
 
                     return builder.buildFuture();
-                })
+                }))
                 .executes(context -> {
                     if (client().getConnection() == null) return 0;
 
-                    String targetName = StringArgumentType.getString(context, "player");
+                    String targetName = StringArgument.getString(context, "player");
 
                     for (PlayerInfo onlinePlayer : PlayerUtils.onlinePlayers()) {
                         if (onlinePlayer.getProfile().name().equalsIgnoreCase(targetName)) {
@@ -93,7 +94,7 @@ public final class ClientCommands implements PacketDestination {
         );
     }
 
-    private static <S extends SharedSuggestionProvider> void registerTrackNearestCommand(CommandDispatcher<S> dispatcher) {
+    private static <S> void registerTrackNearestCommand(CommandDispatcher<S> dispatcher) {
         dispatcher.register(LiteralArgumentBuilder.<S>literal("trackNearest")
             .executes(_ -> {
                 LocalPlayer local = client().player;

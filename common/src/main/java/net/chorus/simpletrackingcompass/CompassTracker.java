@@ -8,8 +8,8 @@ import net.chorus.simpletrackingcompass.util.TrackedPlayer;
 import net.chorus.simpletrackingcompass.util.Utils;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.multiplayer.PlayerInfo;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
@@ -140,7 +140,7 @@ public final class CompassTracker {
         graphics.pose().pushMatrix();
 
         graphics.blit(
-            RenderPipelines.GUI_TEXTURED, compassTexture,
+            GuiPipeline.TEXTURED, compassTexture,
             compassPos[0], compassPos[1], 0F, 0F,
             compassSize[0], compassSize[1],
             compassSize[0], compassSize[1]
@@ -150,7 +150,7 @@ public final class CompassTracker {
 
         if (arrowTexture != null) {
             graphics.blit(
-                RenderPipelines.GUI_TEXTURED, arrowTexture,
+                GuiPipeline.TEXTURED, arrowTexture,
                 arrowPos[0], arrowPos[1], 0F, 0F,
                 arrowSize[0], arrowSize[1] / 2,
                 arrowSize[0], arrowSize[1]

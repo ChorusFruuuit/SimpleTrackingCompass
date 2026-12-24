@@ -87,7 +87,7 @@ public class SimpleTrackingCompassNeoForgeClient {
     private static void extractRenderState(RegisterGuiLayersEvent event) {
         event.registerBelowAll(
             COMPASS,
-            (graphics, _) -> CompassTracker.extractRenderState(graphics)
+            CompassTracker::extractRenderState
         );
     }
 

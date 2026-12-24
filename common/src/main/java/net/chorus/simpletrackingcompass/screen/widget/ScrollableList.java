@@ -8,6 +8,7 @@ import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -55,8 +56,7 @@ public class ScrollableList<E> implements Renderable, GuiEventListener, Narratab
     // Implementation of abstract methods
 
     @Override
-    @NonNull
-    public NarrationPriority narrationPriority() {
+    public @NonNull NarrationPriority narrationPriority(@NonNull NarrationTrigger narrationTrigger) {
         return NarrationPriority.NONE;
     }
 
@@ -182,8 +182,8 @@ public class ScrollableList<E> implements Renderable, GuiEventListener, Narratab
     // Render method. Called every frame
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        searchField.extractRenderState(graphics, mouseX, mouseY, delta);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
+        searchField.extractRenderState(graphics);
 
         graphics.fill(x, y, x + width, y + height, 0xAA000000);
         graphics.enableScissor(x, y, x + width, y + height);

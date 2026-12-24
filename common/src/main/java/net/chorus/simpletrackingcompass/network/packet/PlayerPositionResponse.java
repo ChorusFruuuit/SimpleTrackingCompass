@@ -29,8 +29,7 @@ public record PlayerPositionResponse(Optional<UUID> playerUUID, Optional<Vec3> p
     );
 
     @Override
-    @NonNull
-    public Type<? extends CustomPacketPayload> type() {
+    public @NonNull Type<? extends CustomPacketPayload> type() {
         return TYPE;
     }
 }
