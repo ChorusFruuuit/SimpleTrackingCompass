@@ -221,12 +221,12 @@ public class ScrollableList<E> implements Renderable, GuiEventListener, Narratab
 
     @Override
     public boolean isMouseOver(double mouseX, double mouseY) {
-        return searchField.isMouseOver(mouseX, mouseY) || insideList(mouseX, mouseY);
+        return searchField.isMouseOver(mouseX, mouseY) || isInsideList(mouseX, mouseY);
     }
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
-        if (!insideList(mouseX, mouseY)) return false;
+        if (!isInsideList(mouseX, mouseY)) return false;
 
         if (isShiftDown()) {
             scrollX -= (int) (verticalAmount * 5);
@@ -242,7 +242,7 @@ public class ScrollableList<E> implements Renderable, GuiEventListener, Narratab
     @Override
     public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
         boolean clickedSearch = searchField.isMouseOver(click.x(), click.y());
-        boolean clickedList = insideList(click.x(), click.y());
+        boolean clickedList = isInsideList(click.x(), click.y());
 
         if (clickedSearch && !searchField.isFocused()) {
             searchField.setFocused(true);
@@ -334,7 +334,7 @@ public class ScrollableList<E> implements Renderable, GuiEventListener, Narratab
         maxScrollY = Math.max(0, (filteredEntries.size() - fullyVisibleCount) * (entryHeight + ySpacing));
     }
 
-    private boolean insideList(double mouseX, double mouseY) {
+    private boolean isInsideList(double mouseX, double mouseY) {
         return mouseX >= x && mouseX <= x + width
             && mouseY >= y && mouseY <= y + height;
     }

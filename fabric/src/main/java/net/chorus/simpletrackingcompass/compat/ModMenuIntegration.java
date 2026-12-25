@@ -9,6 +9,6 @@ import org.jspecify.annotations.NonNull;
 public class ModMenuIntegration implements ModMenuApi {
     @Override
     public @NonNull ConfigScreenFactory<TargetSelectorScreen> getModConfigScreenFactory() {
-        return parent -> PlayerUtils.inWorld() ? new TargetSelectorScreen(parent) : null;
+        return parent -> PlayerUtils.isInWorld() ? new TargetSelectorScreen(parent) : null;
     }
 }
