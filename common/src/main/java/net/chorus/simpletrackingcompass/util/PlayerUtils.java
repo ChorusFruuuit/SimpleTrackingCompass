@@ -169,7 +169,7 @@ public final class PlayerUtils {
         return withinRenderDistance != null && (isServerModded() || withinRenderDistance);
     }
 
-    public static boolean inWorld() {
+    public static boolean isInWorld() {
         return client().level != null && client().player != null;
     }
 

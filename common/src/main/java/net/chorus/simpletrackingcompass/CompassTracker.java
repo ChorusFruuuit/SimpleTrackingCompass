@@ -262,10 +262,10 @@ public final class CompassTracker {
     }
 
     private static void ensureTrackable() {
-        if (PlayerUtils.isTrackable(target.getGameProfile().id()) && clientAndTargetDimensionsMatch()) return;
+        if (PlayerUtils.isTrackable(target.getGameProfile().id()) && doClientAndTargetDimensionsMatch()) return;
 
         Boolean withinRenderDistance = PlayerUtils.isWithinRenderDistance(target.getGameProfile().id());
-        if (!clientAndTargetDimensionsMatch()) {
+        if (!doClientAndTargetDimensionsMatch()) {
             PlayerUtils.playerInAnotherDimensionWarn(target.getGameProfile().name());
         } else if (withinRenderDistance == null) {
             PlayerUtils.playerNotFoundError(target.getGameProfile().name());
@@ -275,7 +275,7 @@ public final class CompassTracker {
         resetToLocalPlayer();
     }
 
-    private static boolean clientAndTargetDimensionsMatch() {
+    private static boolean doClientAndTargetDimensionsMatch() {
         return client().player != null && client().level != null && target != null
             && (target.getDimension() == null || client().level.dimension().identifier().equals(target.getDimension().identifier()));
     }
